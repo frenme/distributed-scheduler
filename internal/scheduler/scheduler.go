@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"strings"
 	"sync"
 	"time"
 
@@ -188,11 +189,22 @@ func (s *Scheduler) watchSchedules() {
 }
 
 func (s *Scheduler) handleTaskUpdate(key, value string) {
+	var task models.Task
+	if err := json.Unmarshal([]byte(value), &task); err != nil {
+		return
+	}
 	
+	s.mu.Lock()
+	s.tasks[task.ID] = &task
+	s.mu.Unlock()
 }
 
 func (s *Scheduler) handleTaskDelete(key string) {
+	taskID := strings.TrimPrefix(key, "/scheduler/tasks/")
 	
+	s.mu.Lock()
+	delete(s.tasks, taskID)
+	s.mu.Unlock()
 }
 
 func (s *Scheduler) AddTask(task *models.Task) error {
