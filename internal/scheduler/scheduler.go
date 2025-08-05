@@ -2,10 +2,12 @@ package scheduler
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"sync"
 	"time"
 
+	clientv3 "go.etcd.io/etcd/clientv3"
 	"distributed-scheduler/internal/config"
 	"distributed-scheduler/internal/consensus"
 	"distributed-scheduler/internal/cron"
