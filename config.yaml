@@ -1,0 +1,28 @@
+server:
+  http_port: 8080
+  grpc_port: 9090
+  host: "0.0.0.0"
+
+kafka:
+  brokers:
+    - "localhost:9092"
+  topic: "task-commands"
+  group_id: "scheduler-workers"
+
+nats:
+  url: "nats://localhost:4222"
+  subject: "tasks"
+
+etcd:
+  endpoints:
+    - "localhost:2379"
+  dial_timeout: "5s"
+
+metrics:
+  enabled: true
+  port: 8081
+  path: "/metrics"
+
+logging:
+  level: "info"
+  format: "json"
