@@ -120,7 +120,10 @@ func (dlq *DeadLetterQueue) processRetries() {
 }
 
 func (dlq *DeadLetterQueue) checkRetries() {
-	resp, err := dlq.etcd.Get(dlq.ctx, "/scheduler/dlq/")
+	ctx, cancel := context.WithTimeout(dlq.ctx, 30*time.Second)
+	defer cancel()
+	
+	resp, err := dlq.etcd.Get(ctx, "/scheduler/dlq/")
 	if err != nil {
 		return
 	}
