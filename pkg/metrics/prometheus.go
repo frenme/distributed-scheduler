@@ -156,10 +156,10 @@ func (m *PrometheusMetrics) Handler() http.Handler {
 
 func (m *PrometheusMetrics) UpdateFromTask(task *models.Task) {
 	m.IncTaskTotal(task.Status)
-	
-	if task.Status == models.TaskStatusRunning {
-		m.SetTasksActive(1)
-	}
+}
+
+func (m *PrometheusMetrics) UpdateActiveTasksCount(count int) {
+	m.SetTasksActive(count)
 }
 
 func (m *PrometheusMetrics) UpdateFromJob(job *models.Job) {
