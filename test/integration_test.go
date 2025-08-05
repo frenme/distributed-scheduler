@@ -1,13 +1,14 @@
 package test
 
 import (
-	"context"
 	"testing"
 	"time"
 
 	"distributed-scheduler/internal/config"
 	"distributed-scheduler/internal/scheduler"
 	"distributed-scheduler/internal/models"
+	"distributed-scheduler/internal/cron"
+	"distributed-scheduler/internal/health"
 )
 
 func TestSchedulerIntegration(t *testing.T) {
