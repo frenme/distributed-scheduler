@@ -9,6 +9,7 @@ import (
 	"distributed-scheduler/internal/config"
 	"distributed-scheduler/internal/consensus"
 	"distributed-scheduler/internal/messaging"
+	"distributed-scheduler/internal/models"
 )
 
 type Status string
